@@ -75,6 +75,8 @@ The value exchange: Valmo gets cheaper, trusted reach across 13M+ stores with lo
 
 ## 6. Unit economics by geography
 
+![Cost per parcel by geography](assets/cost_per_parcel.png)
+
 | Geography | Pincodes | Parcels/day | Kiranas | Avg distance (old → new) | New cost/parcel | Old cost/parcel | Saving/parcel |
 |---|---|---|---|---|---|---|---|
 | Dense urban | 4 | 2,400 | 160 | 3 km → 3 km (0%) | ₹10.00 | ₹20 | **₹10.00 (50%)** |
@@ -82,6 +84,19 @@ The value exchange: Valmo gets cheaper, trusted reach across 13M+ stores with lo
 | Rural | 3 | 300 | 20 | 10 km → 2.5 km (−75%) | ₹21.29 | ₹20 | −₹1.29 (−6.5%) |
 
 New cost = ₹10 kirana payout + MFC running cost + transport cost per parcel.
+
+### Key insights from the cost–benefit model
+
+| # | Insight | What it means |
+|---|---|---|
+| 1 | **The model saves ~₹33,600 a day (~₹1.2 Cr a year) for one 12-pincode city.** Urban contributes ₹24,000/day, semi-urban ₹9,960/day, and rural costs ₹387/day. | The business case holds city-wide even with rural running at a small loss. |
+| 2 | **Volume per MFC is the real lever, not the payout.** The ₹10 payout is fixed, so the gap between regions comes from spreading a fixed ₹40–45k/month MFC over volume: ₹3.00/parcel at 500 parcels a day vs ₹8.89 at 150. | Rural breaks even at about **170 parcels per MFC a day** (vs 150 modelled), only ~13% more volume. Consolidating to fewer, busier MFCs or adding more pincodes flips rural to profit. |
+| 3 | **Semi-urban has the most headroom.** It saves ₹6.64/parcel, stays below ₹20 even if the payout rises to ₹16.64, and breaks even at ~170 parcels per MFC against 500 modelled. | Semi-urban is the safest pilot: robust to higher kirana payouts and to volume shortfalls. |
+| 4 | **Dense urban saves the most money but fixes nothing for riders.** It's 50% cheaper, but delivery distance is unchanged (3 km → 3 km). | Urban is a cost play. Semi-urban and rural are where D2K also solves rider distance, workload and attrition. |
+| 5 | **Only a small share of kiranas is needed:** 160 of 2,950 in dense urban (5%), 100 of 678 in semi-urban (15%) and 20 of 102 in rural (20%). | Valmo can onboard only Category A stores, and there's spare supply for festive peaks or for replacing churned partners. |
+| 6 | **Rural is a strategic bet, not a cost play.** The ₹1.29/parcel loss (~₹1.4 L a year) buys a 75% shorter trip in the areas where riders refuse to go without extra pay. | It's cheap coverage for Meesho's Tier-3+ customer base, and point 2 shows a path to break-even. |
+
+*Insights 1–3, 5 and 6 are derived from the team's figures: break-even volume = (monthly MFC cost ÷ 30 + daily round-trip transport) ÷ (₹20 − ₹10 payout).*
 
 <details>
 <summary><b>How the model was built (assumptions and calculations)</b></summary>
