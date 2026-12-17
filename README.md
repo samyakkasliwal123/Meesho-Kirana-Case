@@ -6,7 +6,7 @@
 
 **Outcome in one line:** A **Delivery-to-Kirana (D2K)** model that turns neighbourhood kirana stores into last-mile delivery partners for ₹10 a parcel. Unit-economics modelling shows a **33% cost saving per parcel and 58% shorter delivery distance in semi-urban areas**, leading to a semi-urban pilot in Kanpur and Bhopal.
 
-📄 **[Full deck (PDF, 5 slides)](./Meesho_Valmo_D2K_Deck.pdf)**
+📄 **[Full deck (PDF, 5 slides)](./Meesho_Valmo_D2K_Deck.pdf)** · 🧮 **[Cost–benefit calculation workbook (PDF)](./Meesho_CBA_Calculation.pdf)**
 
 ![Cover](assets/slides/slide-01.jpg)
 
@@ -82,6 +82,46 @@ The value exchange: Valmo gets cheaper, trusted reach across 13M+ stores with lo
 | Rural | 3 | 300 | 20 | 10 km → 2.5 km (−75%) | ₹21.29 | ₹20 | −₹1.29 (−6.5%) |
 
 New cost = ₹10 kirana payout + MFC running cost + transport cost per parcel.
+
+<details>
+<summary><b>How the model was built (assumptions and calculations)</b></summary>
+
+Full working in the [CBA calculation PDF](./Meesho_CBA_Calculation.pdf).
+
+**City baseline:** a 200 sq km model city with 12 pincodes, a ₹20/parcel agent-model delivery cost and riders carrying 50–70 parcels a day. Demand is 600, 300 and 100 parcels per pincode per day in dense urban, semi-urban and rural areas. Kirana density is one store every 100–200 m, 300–500 m and 600–800 m respectively.
+
+**Kirana sizing:** each store is capped at 15 parcels a day so deliveries don't crowd out its main business. Only the minimum number of stores is onboarded:
+
+| Region | Parcels/day | Kiranas available | Kiranas needed |
+|---|---|---|---|
+| Dense urban | 2,400 | 2,950 | 2,400 ÷ 15 = **160** |
+| Semi-urban | 1,500 | 678 | 1,500 ÷ 15 = **100** |
+| Rural | 300 | 102 | 300 ÷ 15 = **20** |
+
+**MFC placement:** each micro-fulfilment centre needs at least 150 parcels a day and sits 2–3 km from the LMDC.
+
+| Region | MFCs | Parcels per MFC | Area per MFC | Coverage radius |
+|---|---|---|---|---|
+| Dense urban | 0 | – | – | – |
+| Semi-urban | 3 | 500 | 83 ÷ 3 ≈ 27.7 sq km | √(27.7 ÷ π) ≈ 2.97 km |
+| Rural | 2 | 150 | 49.8 ÷ 2 ≈ 24.9 sq km | √(24.9 ÷ π) ≈ 2.82 km |
+
+**Cost per parcel**
+
+| Component | Semi-urban | Rural |
+|---|---|---|
+| MFC running cost | ₹45,000/month ÷ 30 ÷ 500 = ₹3.00 | ₹40,000/month ÷ 30 ÷ 150 = ₹8.89 |
+| LMDC → MFC transport (₹30/km truck) | (3 km × 2 × ₹30) ÷ 500 = ₹0.36 | (6 km × 2 × ₹30) ÷ 150 = ₹2.40 |
+| Kirana payout | ₹10.00 | ₹10.00 |
+| **Total** | **₹13.36** | **₹21.29** |
+
+MFC monthly cost is rent + staff + utilities: ₹20k + ₹20k + ₹5k semi-urban and ₹15k + ₹20k + ₹5k rural. Dense urban needs no MFC, so its cost is the ₹10 payout alone.
+
+**Implied daily saving** (parcels × saving per parcel, derived from the table above): dense urban ₹24,000, semi-urban ₹9,960, rural −₹387, about **₹33,600 a day (~₹1.2 Cr a year)** for the model city.
+
+**Doorstep distance:** the final leg from kirana to customer drops to ~0.3 km, an 88% cut in dense urban (from ~2.5 km), 95% in semi-urban (from ~5.5 km) and 97% in rural (from ~9 km).
+
+</details>
 
 **Insight:** Urban cuts cost but not distance, and rural cuts distance at a small loss. **Semi-urban balances profitability with the biggest gain in rider load and distance**, so it became the pilot focus.
 
